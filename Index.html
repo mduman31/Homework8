@@ -1,1 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Homework 8: Form Validation &amp; API Fetch | MaryAnn Duman</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="island-wave" aria-hidden="true"></div>
 
+  <header>
+    <div class="header-inner">
+      <h1>MaryAnn Duman</h1>
+      <p>Homework 8: Accessible Form Validation &amp; Live API Fetch</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="card" aria-labelledby="form-heading">
+      <h2 id="form-heading">Aloha Community &amp; Weather Check-In</h2>
+      <p class="intro">
+        Complete all four fields below. Enter any 5-digit U.S. ZIP code (such as <strong>19720</strong> for New Castle, DE) to fetch live local weather upon submission!
+      </p>
+
+      <form id="ohana-form" novalidate>
+        <!-- Field 1: Full Name (text) -->
+        <div class="field">
+          <label for="full-name">Full Name <span aria-hidden="true">*</span></label>
+          <input
+            type="text"
+            id="full-name"
+            name="fullName"
+            placeholder="e.g., MaryAnn Duman"
+            aria-describedby="name-error"
+            required
+          />
+          <p class="error-msg" id="name-error" role="alert"></p>
+        </div>
+
+        <!-- Field 2: Email Address (email) -->
+        <div class="field">
+          <label for="email-address">Email Address <span aria-hidden="true">*</span></label>
+          <input
+            type="email"
+            id="email-address"
+            name="emailAddress"
+            placeholder="e.g., maryann@example.com"
+            aria-describedby="email-error"
+            required
+          />
+          <p class="error-msg" id="email-error" role="alert"></p>
+        </div>
+
+        <!-- Field 3: 5-Digit ZIP Code (text) -->
+        <div class="field">
+          <label for="zip-code">5-Digit U.S. ZIP Code <span aria-hidden="true">*</span></label>
+          <input
+            type="text"
+            id="zip-code"
+            name="zipCode"
+            inputmode="numeric"
+            maxlength="5"
+            placeholder="e.g., 19720"
+            aria-describedby="zip-error"
+            required
+          />
+          <p class="error-msg" id="zip-error" role="alert"></p>
+        </div>
+
+        <!-- Field 4: Favorite Hobby or Note (textarea) -->
+        <div class="field">
+          <label for="message-box">Your Message or Favorite Hobby <span aria-hidden="true">*</span></label>
+          <textarea
+            id="message-box"
+            name="messageBox"
+            rows="4"
+            placeholder="Share a quick hello, IT goal, or favorite game..."
+            aria-describedby="message-error"
+            required
+          ></textarea>
+          <p class="error-msg" id="message-error" role="alert"></p>
+        </div>
+
+        <button type="submit" id="submit-btn">Submit &amp; Fetch Live Weather</button>
+      </form>
+
+      <!-- DOM Feedback & Bonus API Output -->
+      <div id="form-result" class="result-panel" aria-live="polite" hidden></div>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>&copy; 2026 MaryAnn Duman</strong> &bull; New Castle, Delaware 19720 &bull; <em>&ldquo;Ohana means family.&rdquo;</em></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
